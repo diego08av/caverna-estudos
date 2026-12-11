@@ -1,0 +1,1 @@
+CREATE TABLE study_objectives(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,exam_name TEXT NOT NULL CHECK(length(exam_name) BETWEEN 1 AND 120),exam_date TEXT NOT NULL,updated INTEGER NOT NULL);

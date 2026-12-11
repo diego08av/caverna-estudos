@@ -1,0 +1,22 @@
+node_modules/
+outputs/
+*.tar.gz
+.wrangler/
+.env*
+
+# Organização de armazenamento — 21/11/2026
+.organizacao/
+.env*
+!.env.example
+!.env.template
+.wrangler/
+.tools/
+*.db
+*.sqlite*
+*.zip
+*.tar.gz
+dist/
+build/
+output/
+outputs/
+backups/

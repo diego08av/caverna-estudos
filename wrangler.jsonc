@@ -1,0 +1,22 @@
+{
+  "name": "caverna-do-dragao",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-11-13",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true
+  },
+  "build": {
+    "command": "node build.mjs"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "caverna-do-dragao-db",
+      "database_id": "50be2dd6-6233-4ccd-a6da-57b40ebedf2a",
+      "migrations_dir": "drizzle"
+    }
+  ],
+  "account_id": "00e444bfa6078e8b9a5fc979e7bed6c0"
+}
