@@ -1,38 +1,60 @@
 # Caverna do Dragão
+### Sua preparação para a prova, organizada em ações diárias.
 
-Plataforma web de preparação para provas e concursos, com organização de matérias, cronômetro, revisão e acompanhamento do progresso.
+Defina o objetivo, distribua as matérias na semana e acompanhe o estudo realizado. A Caverna reúne cronômetro, questões, revisões e simulados para dar continuidade à preparação.
 
-[Acessar a plataforma](https://caverna-do-dragao.diego08av.workers.dev)
+**[Entrar na Caverna ↗](https://caverna-do-dragao.diego08av.workers.dev/)**
 
-## Funcionalidades
+![Tela de acesso da Caverna do Dragão em preto e vermelho](docs/images/acesso.png)
+*Captura real da versão publicada. O painel de estudos é acessado após o login.*
 
-- Objetivo pessoal com concurso, data da prova e contagem regressiva.
-- Planejamento semanal por matéria.
-- Cronômetro com histórico de sessões concluídas.
-- Questões, revisões, simulados e acompanhamento de acertos por assunto.
-- Rankings com preferências de privacidade.
-- Cadastro e login próprios da plataforma.
+## Do objetivo à próxima revisão
 
-Horas planejadas e horas efetivamente estudadas são registradas separadamente. O cronograma semanal é privado.
+Um exemplo de rotina para uma prova com **Português, Matemática e Física**:
 
-## Tecnologias
+1. Cadastre o concurso ou objetivo e a data da prova.
+2. Organize as matérias e distribua os blocos no planejamento semanal.
+3. Inicie o cronômetro para estudar um assunto e conclua a sessão.
+4. Resolva questões, tentando responder antes de consultar a resposta.
+5. Registre os erros e agende uma revisão para voltar ao assunto.
+6. Use simulados e os resultados por assunto para escolher o próximo foco.
 
-JavaScript, Cloudflare Workers, Cloudflare D1 e SQLite, com migrações SQL versionadas.
+**Planejado e realizado aparecem separados:** reservar duas horas na agenda não registra duas horas de estudo.
 
-## Desenvolvimento
+## Enxergue onde precisa melhorar
 
-Requer Node.js e as dependências do projeto.
+| Recurso | Como entra na rotina |
+| --- | --- |
+| Objetivo e contagem regressiva | Manter a prova em vista |
+| Planejamento semanal | Distribuir o esforço entre matérias |
+| Cronômetro e histórico | Acompanhar as sessões concluídas |
+| Questões e caderno de erros | Identificar dificuldades e tentar novamente |
+| Revisões agendadas | Retomar assuntos em datas escolhidas |
+| Simulados e acertos por assunto | Avaliar o desempenho e ajustar o planejamento |
+| Rankings opcionais | Compartilhar participação conforme suas preferências |
+
+**Exemplo ilustrativo:** acertar **15 de 20 questões** significa **75% de acertos**. Compare os assuntos para decidir onde dedicar a próxima sessão. As revisões são agendadas manualmente; não há promessa de notificações externas.
+
+## Privacidade faz parte da rotina
+
+O cronograma semanal é privado. Compartilhar suas horas e visualizar as horas de outras pessoas são escolhas separadas. Os registros são associados à conta autenticada.
+
+## Executar as verificações
+
+Requer **Node.js**:
 
 ```sh
 npm install
-node build.mjs
-node --test tests.mjs
-node integration.mjs
+npm run build
+npm test
 ```
 
-## Implantação própria
+Esses comandos preparam o projeto e executam as verificações; para usar uma instância própria com contas, configure também o Worker e seu banco D1.
 
-Autentique o Wrangler, crie um banco D1 e configure o binding `DB` no arquivo `wrangler.jsonc` com o identificador do seu banco.
+<details>
+<summary>Publicar uma instância própria</summary>
+
+Autentique o Wrangler, crie um banco D1 e configure o binding `DB` em `wrangler.jsonc` com o identificador do seu banco:
 
 ```sh
 node node_modules/wrangler/bin/wrangler.js login
@@ -41,8 +63,10 @@ node node_modules/wrangler/bin/wrangler.js d1 migrations apply caverna-do-dragao
 node node_modules/wrangler/bin/wrangler.js deploy
 ```
 
-A implantação própria usa um banco separado. Contas, sessões e dados da plataforma publicada não acompanham o código.
+Sua instância utiliza um banco separado. As contas e os registros da plataforma publicada não acompanham o código. A versão online pode evoluir em relação a esta cópia.
 
-## Privacidade
+</details>
 
-O acesso aos registros é vinculado ao usuário autenticado. Compartilhar horas e visualizar as horas de outras pessoas são preferências individuais. Credenciais e bancos pessoais não devem ser versionados.
+**JavaScript · Cloudflare Workers · Cloudflare D1 · SQLite · Migrações SQL**
+
+Desenvolvido por **Diego**.
